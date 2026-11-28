@@ -61,5 +61,41 @@
                 "display: grid"
             ]
         }
+    },
+    "position-try": {
+        "descriptors": {
+            "place-self": {
+                "valid": [
+                    "normal",
+                    "anchor-center",
+                    "start end"
+                ],
+                "invalid": [
+                    "10px"
+                ]
+            },
+            "position-anchor": {
+                "valid": [
+                    "--anchor",
+                    "auto"
+                ],
+                "invalid": [
+                    "anchor",
+                    "10px"
+                ]
+            },
+            "position-area": {
+                "valid": [
+                    "none",
+                    "span-all",
+                    "top left",
+                    "block-end span-inline-end"
+                ],
+                "invalid": [
+                    "top top",
+                    "10px"
+                ]
+            }
+        }
     }
 }
