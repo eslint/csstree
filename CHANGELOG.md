@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.5](https://github.com/eslint/csstree/compare/css-tree-v4.1.4...css-tree-v4.1.5) (2026-11-30)
+
+
+### Bug Fixes
+
+* add missing `[@position-try](https://github.com/position-try)` descriptors ([#184](https://github.com/eslint/csstree/issues/184)) ([d9077fa](https://github.com/eslint/csstree/commit/d9077faf1d4cb5746bc1864019d7a8580e9fba87))
+* allocate token buffers by token count ([#185](https://github.com/eslint/csstree/issues/185)) ([bcd54a5](https://github.com/eslint/csstree/commit/bcd54a5ed51062418b8d7551661480cafab363ec))
+
 ## [4.1.4](https://github.com/eslint/csstree/compare/css-tree-v4.1.3...css-tree-v4.1.4) (2026-11-25)
 
 
