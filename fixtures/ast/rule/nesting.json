@@ -288,14 +288,18 @@
         "generate": ".foo{color:blue;@supports (prop:value){color:red;@supports (prop2:value2){color:green}}}",
         "ast": {
             "type": "Rule",
+            "loc": null,
             "prelude": {
                 "type": "SelectorList",
+                "loc": null,
                 "children": [
                     {
                         "type": "Selector",
+                        "loc": null,
                         "children": [
                             {
                                 "type": "ClassSelector",
+                                "loc": null,
                                 "name": "foo"
                             }
                         ]
@@ -430,14 +434,18 @@
         "generate": "selector{@container card (inline-size>30em){@container style(--responsive: true){color:green}}}",
         "ast": {
             "type": "Rule",
+            "loc": null,
             "prelude": {
                 "type": "SelectorList",
+                "loc": null,
                 "children": [
                     {
                         "type": "Selector",
+                        "loc": null,
                         "children": [
                             {
                                 "type": "TypeSelector",
+                                "loc": null,
                                 "name": "selector"
                             }
                         ]
@@ -446,31 +454,39 @@
             },
             "block": {
                 "type": "Block",
+                "loc": null,
                 "children": [
                     {
                         "type": "Atrule",
+                        "loc": null,
                         "name": "container",
                         "prelude": {
                             "type": "AtrulePrelude",
+                            "loc": null,
                             "children": [
                                 {
                                     "type": "Identifier",
+                                    "loc": null,
                                     "name": "card"
                                 },
                                 {
                                     "type": "Condition",
+                                    "loc": null,
                                     "kind": "container",
                                     "children": [
                                         {
                                             "type": "FeatureRange",
+                                            "loc": null,
                                             "kind": "container",
                                             "left": {
                                                 "type": "Identifier",
+                                                "loc": null,
                                                 "name": "inline-size"
                                             },
                                             "leftComparison": ">",
                                             "middle": {
                                                 "type": "Dimension",
+                                                "loc": null,
                                                 "value": "30",
                                                 "unit": "em"
                                             },
@@ -483,27 +499,34 @@
                         },
                         "block": {
                             "type": "Block",
+                            "loc": null,
                             "children": [
                                 {
                                     "type": "Atrule",
+                                    "loc": null,
                                     "name": "container",
                                     "prelude": {
                                         "type": "AtrulePrelude",
+                                        "loc": null,
                                         "children": [
                                             {
                                                 "type": "Condition",
+                                                "loc": null,
                                                 "kind": "container",
                                                 "children": [
                                                     {
                                                         "type": "FeatureFunction",
+                                                        "loc": null,
                                                         "kind": "container",
                                                         "feature": "style",
                                                         "value": {
                                                             "type": "Declaration",
+                                                            "loc": null,
                                                             "important": false,
                                                             "property": "--responsive",
                                                             "value": {
                                                                 "type": "Raw",
+                                                                "loc": null,
                                                                 "value": " true"
                                                             }
                                                         }
@@ -514,16 +537,20 @@
                                     },
                                     "block": {
                                         "type": "Block",
+                                        "loc": null,
                                         "children": [
                                             {
                                                 "type": "Declaration",
+                                                "loc": null,
                                                 "important": false,
                                                 "property": "color",
                                                 "value": {
                                                     "type": "Value",
+                                                    "loc": null,
                                                     "children": [
                                                         {
                                                             "type": "Identifier",
+                                                            "loc": null,
                                                             "name": "green"
                                                         }
                                                     ]
@@ -1389,7 +1416,6 @@
                                             }
                                         ]
                                     }
-
                                 }
                             ]
                         }
@@ -2028,6 +2054,240 @@
             }
         }
     },
+    "nested @supports with nesting selector": {
+        "source": "outer { @supports (prop: value) { inner { prop: value } } }",
+        "generate": "outer{@supports (prop:value){inner{prop:value}}}",
+        "ast": {
+            "type": "Rule",
+            "loc": null,
+            "prelude": {
+                "type": "SelectorList",
+                "loc": null,
+                "children": [
+                    {
+                        "type": "Selector",
+                        "loc": null,
+                        "children": [
+                            {
+                                "type": "TypeSelector",
+                                "loc": null,
+                                "name": "outer"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "block": {
+                "type": "Block",
+                "loc": null,
+                "children": [
+                    {
+                        "type": "Atrule",
+                        "loc": null,
+                        "name": "supports",
+                        "prelude": {
+                            "type": "AtrulePrelude",
+                            "loc": null,
+                            "children": [
+                                {
+                                    "type": "Condition",
+                                    "loc": null,
+                                    "kind": "supports",
+                                    "children": [
+                                        {
+                                            "type": "SupportsDeclaration",
+                                            "loc": null,
+                                            "declaration": {
+                                                "type": "Declaration",
+                                                "loc": null,
+                                                "important": false,
+                                                "property": "prop",
+                                                "value": {
+                                                    "type": "Value",
+                                                    "loc": null,
+                                                    "children": [
+                                                        {
+                                                            "type": "Identifier",
+                                                            "loc": null,
+                                                            "name": "value"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "block": {
+                            "type": "Block",
+                            "loc": null,
+                            "children": [
+                                {
+                                    "type": "Rule",
+                                    "loc": null,
+                                    "prelude": {
+                                        "type": "SelectorList",
+                                        "loc": null,
+                                        "children": [
+                                            {
+                                                "type": "Selector",
+                                                "loc": null,
+                                                "children": [
+                                                    {
+                                                        "type": "TypeSelector",
+                                                        "loc": null,
+                                                        "name": "inner"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "block": {
+                                        "type": "Block",
+                                        "loc": null,
+                                        "children": [
+                                            {
+                                                "type": "Declaration",
+                                                "loc": null,
+                                                "important": false,
+                                                "property": "prop",
+                                                "value": {
+                                                    "type": "Value",
+                                                    "loc": null,
+                                                    "children": [
+                                                        {
+                                                            "type": "Identifier",
+                                                            "loc": null,
+                                                            "name": "value"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "nested @scope with nesting selector": {
+        "source": "outer { @scope (.scope) { inner { prop: value } } }",
+        "generate": "outer{@scope (.scope){inner{prop:value}}}",
+        "ast": {
+            "type": "Rule",
+            "loc": null,
+            "prelude": {
+                "type": "SelectorList",
+                "loc": null,
+                "children": [
+                    {
+                        "type": "Selector",
+                        "loc": null,
+                        "children": [
+                            {
+                                "type": "TypeSelector",
+                                "loc": null,
+                                "name": "outer"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "block": {
+                "type": "Block",
+                "loc": null,
+                "children": [
+                    {
+                        "type": "Atrule",
+                        "loc": null,
+                        "name": "scope",
+                        "prelude": {
+                            "type": "AtrulePrelude",
+                            "loc": null,
+                            "children": [
+                                {
+                                    "type": "Scope",
+                                    "loc": null,
+                                    "root": {
+                                        "type": "SelectorList",
+                                        "loc": null,
+                                        "children": [
+                                            {
+                                                "type": "Selector",
+                                                "loc": null,
+                                                "children": [
+                                                    {
+                                                        "type": "ClassSelector",
+                                                        "loc": null,
+                                                        "name": "scope"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "limit": null
+                                }
+                            ]
+                        },
+                        "block": {
+                            "type": "Block",
+                            "loc": null,
+                            "children": [
+                                {
+                                    "type": "Rule",
+                                    "loc": null,
+                                    "prelude": {
+                                        "type": "SelectorList",
+                                        "loc": null,
+                                        "children": [
+                                            {
+                                                "type": "Selector",
+                                                "loc": null,
+                                                "children": [
+                                                    {
+                                                        "type": "TypeSelector",
+                                                        "loc": null,
+                                                        "name": "inner"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "block": {
+                                        "type": "Block",
+                                        "loc": null,
+                                        "children": [
+                                            {
+                                                "type": "Declaration",
+                                                "loc": null,
+                                                "important": false,
+                                                "property": "prop",
+                                                "value": {
+                                                    "type": "Value",
+                                                    "loc": null,
+                                                    "children": [
+                                                        {
+                                                            "type": "Identifier",
+                                                            "loc": null,
+                                                            "name": "value"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    },
     "element-pseudo-class-nested": {
         "source": "main { p:first-of-type { margin-top: 0; } }",
         "generate": "main{p:first-of-type{margin-top:0}}",
@@ -2365,5 +2625,17 @@
                 ]
             }
         }
-    }
+    },
+    "error": [
+        {
+            "source": ".outer { @font-face { .inner {} }",
+            "offset": "                      ^",
+            "error": "Identifier is expected"
+        },
+        {
+            "source": ".outer { @page { .inner {} } }",
+            "offset": "                 ^",
+            "error": "Identifier is expected"
+        }
+    ]
 }

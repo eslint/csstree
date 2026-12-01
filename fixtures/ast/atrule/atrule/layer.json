@@ -188,6 +188,11 @@
             "source": "@layer foo . bar ;",
             "offset": "           ^",
             "error": "Semicolon or block is expected"
+        },
+        {
+            "source": "@font-face { @layer { .foo {} } }",
+            "offset": "                      ^",
+            "error": "Identifier is expected"
         }
     ]
 }
