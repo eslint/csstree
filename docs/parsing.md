@@ -78,6 +78,14 @@ Default: `false`
 
 Specify to store locations of node content in original source. Location is storing as `loc` field of nodes. `loc` property is always `null` when this option is `false`. See structure of [`loc`](ast.md#loc) in AST format description.
 
+### list
+
+Type: `boolean`
+Default: `true`
+
+Specify to use [lists](./list.md) or plain arrays as a node's [`children`](./ast.md#children).
+Using `list: false` saves processing time if the AST is later to [`toPlainObject`](./utils.md#toplainobjectast).
+
 ### onParseError
 
 Type: `function(error, fallbackNode)` or `null`
