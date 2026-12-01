@@ -395,6 +395,11 @@
             "source": "@container flex: 1 {}",
             "offset": "               ^",
             "error": "Condition is expected"
+        },
+        {
+            "source": "@page { @container (min-inline-size: 150px) { #bar {} } }",
+            "offset": "                                                   ^",
+            "error": "Colon is expected"
         }
     ]
 }

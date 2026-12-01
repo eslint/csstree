@@ -883,6 +883,11 @@
             "source": "@supports at-rule(scope) {}",
             "offset": "                  ^",
             "error": "At keyword is expected"
+        },
+        {
+            "source": "@font-face { @supports (display: grid) { .x {} } }",
+            "offset": "                                         ^",
+            "error": "Identifier is expected"
         }
     ]
 }
