@@ -28,6 +28,7 @@ Options (optional):
 - [context](#context)
 - [atrule](#atrule)
 - [positions](#positions)
+- [list](#list)
 - [onComment](#oncomment)
 - [onToken](#ontoken)
 - [onParseError](#onparseerror)
