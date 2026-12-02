@@ -9,7 +9,7 @@ As such the following APIs should be used to create and query a list:
 - `createSingleNodeList(node)`
 - `getFirstListNode(list)`
 - `getLastListNode(list)`
-- `isListEmpy(list)`
+- `isListEmpty(list)`
 
 You can use shared APIs of the [List](./list.md#api-reference) and [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array), such as `push`, `forEach` or `some`.
 The following example shows how to create a list and parse the elements delimited by commas:
