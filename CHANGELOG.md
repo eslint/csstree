@@ -1,5 +1,32 @@
 # Changelog
 
+## [4.1.5](https://github.com/eslint/csstree/compare/css-tree-v4.1.4...css-tree-v4.1.5) (2026-11-30)
+
+
+### Bug Fixes
+
+* add missing `[@position-try](https://github.com/position-try)` descriptors ([#184](https://github.com/eslint/csstree/issues/184)) ([d9077fa](https://github.com/eslint/csstree/commit/d9077faf1d4cb5746bc1864019d7a8580e9fba87))
+* allocate token buffers by token count ([#185](https://github.com/eslint/csstree/issues/185)) ([bcd54a5](https://github.com/eslint/csstree/commit/bcd54a5ed51062418b8d7551661480cafab363ec))
+
+## [4.1.4](https://github.com/eslint/csstree/compare/css-tree-v4.1.3...css-tree-v4.1.4) (2026-11-25)
+
+
+### Bug Fixes
+
+* allow whitespace before a comma in media query lists ([#182](https://github.com/eslint/csstree/issues/182)) ([e814584](https://github.com/eslint/csstree/commit/e814584829e631ebb31adfcb1f4a680564468e7f))
+* Reduce allocations when encoding and decoding URLs ([#178](https://github.com/eslint/csstree/issues/178)) ([3c85670](https://github.com/eslint/csstree/commit/3c856705578de626314e1cc7cb4b0ceb6e24e429))
+* token offset overflow in large stylesheets ([#179](https://github.com/eslint/csstree/issues/179)) ([f2bef2f](https://github.com/eslint/csstree/commit/f2bef2fd973d873dd41a30f46aaf25b1b6a94bcd))
+* update mdn-data ([#183](https://github.com/eslint/csstree/issues/183)) ([85aa572](https://github.com/eslint/csstree/commit/85aa572f3ec4f371cd2f0f47f087b05c04a48a08))
+
+## [4.1.3](https://github.com/eslint/csstree/compare/css-tree-v4.1.2...css-tree-v4.1.3) (2026-11-17)
+
+
+### Bug Fixes
+
+* boolean container style query parsing ([#172](https://github.com/eslint/csstree/issues/172)) ([931353c](https://github.com/eslint/csstree/commit/931353c2b356fe47f908f2939e71ffcd3e6372d3))
+* lookahead for nested media conditions and selectors ([#170](https://github.com/eslint/csstree/issues/170)) ([49eadaa](https://github.com/eslint/csstree/commit/49eadaa6124d456ada6cd218281ba8f97e2f7bff))
+* parse `::part()` arguments as identifiers ([#167](https://github.com/eslint/csstree/issues/167)) ([b52285c](https://github.com/eslint/csstree/commit/b52285c3e1e4cc179ae4fa20f917aa0be83265bf))
+
 ## [4.1.2](https://github.com/eslint/csstree/compare/css-tree-v4.1.1...css-tree-v4.1.2) (2026-10-15)
 
 

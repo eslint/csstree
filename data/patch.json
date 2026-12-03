@@ -70,7 +70,10 @@
                 "max-block-size": "<'max-block-size'>",
                 "max-inline-size": "<'max-inline-size'>",
                 "align-self": "<'align-self'> | anchor-center",
-                "justify-self": "<'justify-self'> | anchor-center"
+                "justify-self": "<'justify-self'> | anchor-center",
+                "place-self": "<'place-self'>",
+                "position-anchor": "<'position-anchor'>",
+                "position-area": "<'position-area'>"
             }
         }
     },
@@ -938,6 +941,9 @@
         "style-in-parens": {
             "comment": "missed, https://drafts.csswg.org/css-contain-3/#container-rule",
             "syntax": "( <style-condition> ) | ( <style-feature> ) | <general-enclosed>"
+        },
+        "style-feature": {
+            "syntax": "<declaration> | <custom-property-name>"
         },
         "supports-feature": {
             "syntax": "<supports-selector-fn> | <supports-font-tech-fn> | <supports-font-format-fn> | <supports-at-rule-fn> | <supports-named-feature-fn> | <supports-env-fn> | <supports-decl>"

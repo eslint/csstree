@@ -30,6 +30,18 @@
             }
         }
     },
+    "container": {
+        "prelude": {
+            "valid": [
+                "style(--foo)",
+                "style( /**/ --foo /**/ )",
+                "STYLE(--foo)",
+                "style(--foo: bar)",
+                "style(background-color: blue)",
+                "card (width > 30em) and style(--foo)"
+            ]
+        }
+    },
     "supports": {
         "prelude": {
             "valid": [
@@ -48,6 +60,42 @@
                 "1",
                 "display: grid"
             ]
+        }
+    },
+    "position-try": {
+        "descriptors": {
+            "place-self": {
+                "valid": [
+                    "normal",
+                    "anchor-center",
+                    "start end"
+                ],
+                "invalid": [
+                    "10px"
+                ]
+            },
+            "position-anchor": {
+                "valid": [
+                    "--anchor",
+                    "auto"
+                ],
+                "invalid": [
+                    "anchor",
+                    "10px"
+                ]
+            },
+            "position-area": {
+                "valid": [
+                    "none",
+                    "span-all",
+                    "top left",
+                    "block-end span-inline-end"
+                ],
+                "invalid": [
+                    "top top",
+                    "10px"
+                ]
+            }
         }
     }
 }
