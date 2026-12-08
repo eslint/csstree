@@ -319,6 +319,196 @@
             }
         }
     },
+    "scroll-state query": {
+        "source": "@container scroll-state(stuck:top){}",
+        "ast": {
+            "type": "Atrule",
+            "name": "container",
+            "prelude": {
+                "type": "AtrulePrelude",
+                "children": [
+                    {
+                        "type": "Condition",
+                        "kind": "container",
+                        "children": [
+                            {
+                                "type": "FeatureFunction",
+                                "kind": "container",
+                                "feature": "scroll-state",
+                                "value": {
+                                    "type": "Feature",
+                                    "kind": "scroll-state",
+                                    "name": "stuck",
+                                    "value": {
+                                        "type": "Identifier",
+                                        "name": "top"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "block": {
+                "type": "Block",
+                "children": []
+            }
+        }
+    },
+    "scroll-state query with a boolean feature": {
+        "source": "@container scroll-state(snapped){}",
+        "ast": {
+            "type": "Atrule",
+            "name": "container",
+            "prelude": {
+                "type": "AtrulePrelude",
+                "children": [
+                    {
+                        "type": "Condition",
+                        "kind": "container",
+                        "children": [
+                            {
+                                "type": "FeatureFunction",
+                                "kind": "container",
+                                "feature": "scroll-state",
+                                "value": {
+                                    "type": "Feature",
+                                    "kind": "scroll-state",
+                                    "name": "snapped",
+                                    "value": null
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "block": {
+                "type": "Block",
+                "children": []
+            }
+        }
+    },
+    "scroll-state query should case-insensitive": {
+        "source": "@container SCROLL-STATE(stuck:top){}",
+        "ast": {
+            "type": "Atrule",
+            "name": "container",
+            "prelude": {
+                "type": "AtrulePrelude",
+                "children": [
+                    {
+                        "type": "Condition",
+                        "kind": "container",
+                        "children": [
+                            {
+                                "type": "FeatureFunction",
+                                "kind": "container",
+                                "feature": "SCROLL-STATE",
+                                "value": {
+                                    "type": "Feature",
+                                    "kind": "scroll-state",
+                                    "name": "stuck",
+                                    "value": {
+                                        "type": "Identifier",
+                                        "name": "top"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "block": {
+                "type": "Block",
+                "children": []
+            }
+        }
+    },
+    "scroll-state query with a condition": {
+        "source": "@container scroll-state((stuck: top) and (not ((snapped: x) or (scrollable: none)))){}",
+        "generate": "@container scroll-state((stuck:top) and (not ((snapped:x) or (scrollable:none)))){}",
+        "ast": {
+            "type": "Atrule",
+            "name": "container",
+            "prelude": {
+                "type": "AtrulePrelude",
+                "children": [
+                    {
+                        "type": "Condition",
+                        "kind": "container",
+                        "children": [
+                            {
+                                "type": "FeatureFunction",
+                                "kind": "container",
+                                "feature": "scroll-state",
+                                "value": {
+                                    "type": "Condition",
+                                    "kind": "scroll-state",
+                                    "children": [
+                                        {
+                                            "type": "Feature",
+                                            "kind": "scroll-state",
+                                            "name": "stuck",
+                                            "value": {
+                                                "type": "Identifier",
+                                                "name": "top"
+                                            }
+                                        },
+                                        {
+                                            "type": "Identifier",
+                                            "name": "and"
+                                        },
+                                        {
+                                            "type": "Condition",
+                                            "kind": "scroll-state",
+                                            "children": [
+                                                {
+                                                    "type": "Identifier",
+                                                    "name": "not"
+                                                },
+                                                {
+                                                    "type": "Condition",
+                                                    "kind": "scroll-state",
+                                                    "children": [
+                                                        {
+                                                            "type": "Feature",
+                                                            "kind": "scroll-state",
+                                                            "name": "snapped",
+                                                            "value": {
+                                                                "type": "Identifier",
+                                                                "name": "x"
+                                                            }
+                                                        },
+                                                        {
+                                                            "type": "Identifier",
+                                                            "name": "or"
+                                                        },
+                                                        {
+                                                            "type": "Feature",
+                                                            "kind": "scroll-state",
+                                                            "name": "scrollable",
+                                                            "value": {
+                                                                "type": "Identifier",
+                                                                "name": "none"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "block": {
+                "type": "Block",
+                "children": []
+            }
+        }
+    },
     "all together": {
         "source": "@container card (inline-size > 30em) and style(--responsive: true) {}",
         "generate": "@container card (inline-size>30em) and style(--responsive: true){}",

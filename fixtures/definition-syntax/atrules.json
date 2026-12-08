@@ -38,7 +38,10 @@
                 "STYLE(--foo)",
                 "style(--foo: bar)",
                 "style(background-color: blue)",
-                "card (width > 30em) and style(--foo)"
+                "card (width > 30em) and style(--foo)",
+                "scroll-state(stuck: top)",
+                "scroll-state((stuck: top) and (snapped: x))",
+                "card scroll-state(scrollable: top) and style(--foo)"
             ]
         }
     },

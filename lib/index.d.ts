@@ -670,14 +670,14 @@ export interface FeatureFunction extends CssNodeCommon {
     type: "FeatureFunction";
     feature: string;
     kind: string;
-    value: AtKeyword | Declaration | Identifier | Raw | Selector | StringNode;
+    value: AtKeyword | Condition | Declaration | Feature | Identifier | Raw | Selector | StringNode;
 }
 
 export interface FeatureFunctionPlain extends CssNodeCommon {
     type: "FeatureFunction";
     feature: string;
     kind: string;
-    value: AtKeyword | DeclarationPlain | Identifier | Raw | SelectorPlain | StringNode;
+    value: AtKeyword | ConditionPlain | DeclarationPlain | Feature | Identifier | Raw | SelectorPlain | StringNode;
 }
 
 export interface FeatureRange extends CssNodeCommon {

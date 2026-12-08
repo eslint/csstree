@@ -362,7 +362,7 @@ type FeatureFunction = {
     type: "FeatureFunction";
     kind: string;
     feature: string;
-    value: Declaration | Selector | Identifier | String | AtKeyword | Raw;
+    value: Declaration | Selector | Identifier | String | AtKeyword | Feature | Condition | Raw;
 }
 ```
 

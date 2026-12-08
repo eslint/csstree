@@ -922,12 +922,12 @@
         "xyz-space": {
             "syntax": "xyz | xyz-d50 | xyz-d65"
         },
-        "query-in-parens": {
-            "comment": "missed, https://drafts.csswg.org/css-contain-3/#container-rule",
-            "syntax": "( <container-condition> ) | ( <size-feature> ) | style( <style-query> ) | <general-enclosed>"
-        },
         "size-feature": {
             "comment": "missed, https://drafts.csswg.org/css-contain-3/#typedef-size-feature",
+            "syntax": "<mf-plain> | <mf-boolean> | <mf-range>"
+        },
+        "scroll-state-feature": {
+            "comment": "same as a media feature, https://drafts.csswg.org/css-conditional-5/#typedef-scroll-state-feature",
             "syntax": "<mf-plain> | <mf-boolean> | <mf-range>"
         },
         "style-query": {
