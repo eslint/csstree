@@ -48,6 +48,7 @@ Interactively explore the AST with [AST Explorer](https://astexplorer.net/#/gist
     - [Percentage](#percentage)
     - [PseudoClassSelector](#pseudoclassselector)
     - [PseudoElementSelector](#pseudoelementselector)
+    - [QueryFeature](#queryfeature)
     - [Ratio](#ratio)
     - [Raw](#raw)
     - [Rule](#rule)
@@ -351,7 +352,7 @@ type Feature = {
     type: "Feature";
     kind: string;
     name: string;
-    value: Identifier | Number | Dimension | Ratio | Function | null;
+    value: Identifier | Number | Dimension | Ratio | Function | Value | null;
 }
 ```
 
@@ -362,7 +363,7 @@ type FeatureFunction = {
     type: "FeatureFunction";
     kind: string;
     feature: string;
-    value: Declaration | Selector | Identifier | String | AtKeyword | Raw;
+    value: Condition | Declaration | QueryFeature | Selector | Identifier | String | AtKeyword | Raw;
 }
 ```
 
@@ -537,6 +538,17 @@ type PseudoElementSelector = {
     type: "PseudoElementSelector";
     name: string;
     children: List<Raw> | null;
+}
+```
+
+### QueryFeature
+
+```ts
+type QueryFeature = {
+    type: "QueryFeature";
+    kind: string;
+    name: string;
+    value: Value | null;
 }
 ```
 

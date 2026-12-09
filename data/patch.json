@@ -227,8 +227,8 @@
             "syntax": "<url>+"
         },
         "container-type": {
-            "comment": "https://www.w3.org/TR/css-contain-3/#propdef-container-type",
-            "syntax": "normal || [ size | inline-size ]"
+            "comment": "https://drafts.csswg.org/css-conditional-5/#propdef-container-type, https://drafts.csswg.org/css-anchor-position-2/#container-type-anchored",
+            "syntax": "normal | [ [ size | inline-size ] || scroll-state || anchored ]"
         },
         "cue": {
             "comment": "https://www.w3.org/TR/css3-speech/#property-index",
@@ -923,8 +923,24 @@
             "syntax": "xyz | xyz-d50 | xyz-d65"
         },
         "query-in-parens": {
-            "comment": "missed, https://drafts.csswg.org/css-contain-3/#container-rule",
-            "syntax": "( <container-condition> ) | ( <size-feature> ) | style( <style-query> ) | <general-enclosed>"
+            "comment": "missed, https://drafts.csswg.org/css-contain-3/#container-rule, https://drafts.csswg.org/css-anchor-position-2/#container-rule-anchored",
+            "syntax": "( <container-condition> ) | ( <size-feature> ) | style( <style-query> ) | anchored( <anchored-query> ) | <general-enclosed>"
+        },
+        "anchored-query": {
+            "comment": "https://drafts.csswg.org/css-anchor-position-2/#typedef-anchored-query",
+            "syntax": "not <anchored-in-parens> | <anchored-in-parens> [ [ and <anchored-in-parens> ]* | [ or <anchored-in-parens> ]* ] | <anchored-feature>"
+        },
+        "anchored-in-parens": {
+            "comment": "https://drafts.csswg.org/css-anchor-position-2/#typedef-anchored-in-parens",
+            "syntax": "( <anchored-query> ) | ( <anchored-feature> ) | <general-enclosed>"
+        },
+        "anchored-feature": {
+            "comment": "https://drafts.csswg.org/css-anchor-position-2/#anchored",
+            "syntax": "fallback [ : [ none | [ <dashed-ident> || <try-tactic> ] | <position-area-query> ] ]?"
+        },
+        "position-area-query": {
+            "comment": "https://drafts.csswg.org/css-anchor-position-2/#typedef-position-area-query",
+            "syntax": "[ [ left | center | right | span-left | span-right | x-start | x-end | span-x-start | span-x-end | self-x-start | self-x-end | span-self-x-start | span-self-x-end | span-all | any ] || [ top | center | bottom | span-top | span-bottom | y-start | y-end | span-y-start | span-y-end | self-y-start | self-y-end | span-self-y-start | span-self-y-end | span-all | any ] | [ block-start | center | block-end | span-block-start | span-block-end | span-all | any ] || [ inline-start | center | inline-end | span-inline-start | span-inline-end | span-all | any ] | [ self-block-start | center | self-block-end | span-self-block-start | span-self-block-end | span-all | any ] || [ self-inline-start | center | self-inline-end | span-self-inline-start | span-self-inline-end | span-all | any ] | [ start | center | end | span-start | span-end | span-all | any ]{1,2} | [ self-start | center | self-end | span-self-start | span-self-end | span-all | any ]{1,2} ]"
         },
         "size-feature": {
             "comment": "missed, https://drafts.csswg.org/css-contain-3/#typedef-size-feature",

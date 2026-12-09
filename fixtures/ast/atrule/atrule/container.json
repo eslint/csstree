@@ -380,6 +380,295 @@
             }
         }
     },
+    "anchored query": {
+        "source": "@container anchored(fallback: flip-block){}",
+        "generate": "@container anchored(fallback:flip-block){}",
+        "ast": {
+            "type": "Atrule",
+            "name": "container",
+            "prelude": {
+                "type": "AtrulePrelude",
+                "children": [
+                    {
+                        "type": "Condition",
+                        "kind": "container",
+                        "children": [
+                            {
+                                "type": "FeatureFunction",
+                                "kind": "container",
+                                "feature": "anchored",
+                                "value": {
+                                    "type": "QueryFeature",
+                                    "kind": "anchored",
+                                    "name": "fallback",
+                                    "value": {
+                                        "type": "Value",
+                                        "children": [
+                                            {
+                                                "type": "Identifier",
+                                                "name": "flip-block"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "block": {
+                "type": "Block",
+                "children": []
+            }
+        }
+    },
+    "anchored query with multi-token fallback": {
+        "source": "@container anchored(fallback: --bar flip-inline){}",
+        "generate": "@container anchored(fallback:--bar flip-inline){}",
+        "ast": {
+            "type": "Atrule",
+            "name": "container",
+            "prelude": {
+                "type": "AtrulePrelude",
+                "children": [
+                    {
+                        "type": "Condition",
+                        "kind": "container",
+                        "children": [
+                            {
+                                "type": "FeatureFunction",
+                                "kind": "container",
+                                "feature": "anchored",
+                                "value": {
+                                    "type": "QueryFeature",
+                                    "kind": "anchored",
+                                    "name": "fallback",
+                                    "value": {
+                                        "type": "Value",
+                                        "children": [
+                                            {
+                                                "type": "Identifier",
+                                                "name": "--bar"
+                                            },
+                                            {
+                                                "type": "Identifier",
+                                                "name": "flip-inline"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "block": {
+                "type": "Block",
+                "children": []
+            }
+        }
+    },
+    "anchored boolean query": {
+        "source": "@container anchored(fallback){}",
+        "ast": {
+            "type": "Atrule",
+            "name": "container",
+            "prelude": {
+                "type": "AtrulePrelude",
+                "children": [
+                    {
+                        "type": "Condition",
+                        "kind": "container",
+                        "children": [
+                            {
+                                "type": "FeatureFunction",
+                                "kind": "container",
+                                "feature": "anchored",
+                                "value": {
+                                    "type": "QueryFeature",
+                                    "kind": "anchored",
+                                    "name": "fallback",
+                                    "value": null
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "block": {
+                "type": "Block",
+                "children": []
+            }
+        }
+    },
+    "anchored query should be case-insensitive": {
+        "source": "@container ANCHORED(fallback: bottom any){}",
+        "generate": "@container ANCHORED(fallback:bottom any){}",
+        "ast": {
+            "type": "Atrule",
+            "name": "container",
+            "prelude": {
+                "type": "AtrulePrelude",
+                "children": [
+                    {
+                        "type": "Condition",
+                        "kind": "container",
+                        "children": [
+                            {
+                                "type": "FeatureFunction",
+                                "kind": "container",
+                                "feature": "ANCHORED",
+                                "value": {
+                                    "type": "QueryFeature",
+                                    "kind": "anchored",
+                                    "name": "fallback",
+                                    "value": {
+                                        "type": "Value",
+                                        "children": [
+                                            {
+                                                "type": "Identifier",
+                                                "name": "bottom"
+                                            },
+                                            {
+                                                "type": "Identifier",
+                                                "name": "any"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "block": {
+                "type": "Block",
+                "children": []
+            }
+        }
+    },
+    "anchored compound query": {
+        "source": "@container anchored(not (fallback: none)){}",
+        "generate": "@container anchored(not (fallback:none)){}",
+        "ast": {
+            "type": "Atrule",
+            "name": "container",
+            "prelude": {
+                "type": "AtrulePrelude",
+                "children": [
+                    {
+                        "type": "Condition",
+                        "kind": "container",
+                        "children": [
+                            {
+                                "type": "FeatureFunction",
+                                "kind": "container",
+                                "feature": "anchored",
+                                "value": {
+                                    "type": "Condition",
+                                    "kind": "anchored",
+                                    "children": [
+                                        {
+                                            "type": "Identifier",
+                                            "name": "not"
+                                        },
+                                        {
+                                            "type": "Feature",
+                                            "kind": "anchored",
+                                            "name": "fallback",
+                                            "value": {
+                                                "type": "Value",
+                                                "children": [
+                                                    {
+                                                        "type": "Identifier",
+                                                        "name": "none"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "block": {
+                "type": "Block",
+                "children": []
+            }
+        }
+    },
+    "anchored or query": {
+        "source": "@container anchored((fallback: flip-block) or (fallback: --bar flip-inline)){}",
+        "generate": "@container anchored((fallback:flip-block) or (fallback:--bar flip-inline)){}",
+        "ast": {
+            "type": "Atrule",
+            "name": "container",
+            "prelude": {
+                "type": "AtrulePrelude",
+                "children": [
+                    {
+                        "type": "Condition",
+                        "kind": "container",
+                        "children": [
+                            {
+                                "type": "FeatureFunction",
+                                "kind": "container",
+                                "feature": "anchored",
+                                "value": {
+                                    "type": "Condition",
+                                    "kind": "anchored",
+                                    "children": [
+                                        {
+                                            "type": "Feature",
+                                            "kind": "anchored",
+                                            "name": "fallback",
+                                            "value": {
+                                                "type": "Value",
+                                                "children": [
+                                                    {
+                                                        "type": "Identifier",
+                                                        "name": "flip-block"
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "type": "Identifier",
+                                            "name": "or"
+                                        },
+                                        {
+                                            "type": "Feature",
+                                            "kind": "anchored",
+                                            "name": "fallback",
+                                            "value": {
+                                                "type": "Value",
+                                                "children": [
+                                                    {
+                                                        "type": "Identifier",
+                                                        "name": "--bar"
+                                                    },
+                                                    {
+                                                        "type": "Identifier",
+                                                        "name": "flip-inline"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "block": {
+                "type": "Block",
+                "children": []
+            }
+        }
+    },
     "error": [
         {
             "source": "@container '' {}",

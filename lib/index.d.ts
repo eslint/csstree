@@ -663,21 +663,28 @@ export interface Feature extends CssNodeCommon {
     type: "Feature";
     name: string;
     kind: string;
-    value: Identifier | NumberNode | Dimension | Ratio | FunctionNode | null;
+    value: Identifier | NumberNode | Dimension | Ratio | FunctionNode | Value | null;
+}
+
+export interface FeaturePlain extends CssNodeCommon {
+    type: "Feature";
+    name: string;
+    kind: string;
+    value: Identifier | NumberNode | Dimension | Ratio | FunctionNodePlain | ValuePlain | null;
 }
 
 export interface FeatureFunction extends CssNodeCommon {
     type: "FeatureFunction";
     feature: string;
     kind: string;
-    value: AtKeyword | Declaration | Identifier | Raw | Selector | StringNode;
+    value: AtKeyword | Condition | Declaration | Identifier | QueryFeature | Raw | Selector | StringNode;
 }
 
 export interface FeatureFunctionPlain extends CssNodeCommon {
     type: "FeatureFunction";
     feature: string;
     kind: string;
-    value: AtKeyword | DeclarationPlain | Identifier | Raw | SelectorPlain | StringNode;
+    value: AtKeyword | ConditionPlain | DeclarationPlain | Identifier | QueryFeaturePlain | Raw | SelectorPlain | StringNode;
 }
 
 export interface FeatureRange extends CssNodeCommon {
@@ -809,6 +816,20 @@ export interface PseudoElementSelectorPlain extends CssOptionalParentNodeCommonP
     name: string;
 }
 
+export interface QueryFeature extends CssNodeCommon {
+    type: "QueryFeature";
+    kind: string;
+    name: string;
+    value: Value | null;
+}
+
+export interface QueryFeaturePlain extends CssNodeCommon {
+    type: "QueryFeature";
+    kind: string;
+    name: string;
+    value: ValuePlain | null;
+}
+
 export interface Ratio extends CssNodeCommon {
     type: "Ratio";
     left: string;
@@ -932,6 +953,7 @@ export type CssNode =
     | Percentage
     | PseudoClassSelector
     | PseudoElementSelector
+    | QueryFeature
     | Ratio
     | Raw
     | Rule
@@ -964,7 +986,7 @@ export type CssNodePlain =
     | DeclarationPlain
     | DeclarationListPlain
     | Dimension
-    | Feature
+    | FeaturePlain
     | FeatureFunctionPlain
     | FeatureRange
     | FunctionNodePlain
@@ -984,6 +1006,7 @@ export type CssNodePlain =
     | Percentage
     | PseudoClassSelectorPlain
     | PseudoElementSelectorPlain
+    | QueryFeaturePlain
     | Ratio
     | Raw
     | RulePlain

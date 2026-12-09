@@ -114,6 +114,7 @@ edge\ .c\61ases {
 @supports selector(.a) {}
 @supports at-rule(@scope) {}
 @container (width > 500px) and style(--foo:1) {}
+@container anchored(fallback: flip-block) {}
 @layer foo, bar {}
 @starting-style {}
 @scope (a) to (b) { c {} }

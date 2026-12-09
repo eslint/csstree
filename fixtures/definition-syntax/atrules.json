@@ -38,7 +38,21 @@
                 "STYLE(--foo)",
                 "style(--foo: bar)",
                 "style(background-color: blue)",
-                "card (width > 30em) and style(--foo)"
+                "card (width > 30em) and style(--foo)",
+                "anchored(fallback)",
+                "anchored(fallback: none)",
+                "anchored(fallback: flip-block)",
+                "anchored(fallback: --bar flip-inline)",
+                "anchored(fallback: flip-block flip-inline)",
+                "anchored(fallback: bottom any)",
+                "anchored(fallback: self-block-start)",
+                "ANCHORED(FALLBACK: FLIP-BLOCK)",
+                "anchored( /**/ fallback /**/ : /**/ flip-block /**/ )",
+                "anchored(not (fallback: none))",
+                "anchored((fallback: flip-block) or (fallback: --bar flip-inline))",
+                "anchored((fallback))",
+                "not anchored(fallback: none)",
+                "overlay (inline-size > 30em) and anchored(fallback: flip-block)"
             ]
         }
     },

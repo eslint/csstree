@@ -89,6 +89,47 @@ const rule: csstree.Rule = {
     }
 };
 
+const queryFeature: csstree.QueryFeature = {
+    type: 'QueryFeature',
+    kind: 'anchored',
+    name: 'fallback',
+    value: {
+        type: 'Value',
+        children: new csstree.List<csstree.CssNode>()
+    }
+};
+
+const anchoredFeatureFn: csstree.FeatureFunction = {
+    type: 'FeatureFunction',
+    kind: 'container',
+    feature: 'anchored',
+    value: queryFeature
+};
+
+const queryFeaturePlain: csstree.QueryFeaturePlain = {
+    type: 'QueryFeature',
+    kind: 'anchored',
+    name: 'fallback',
+    value: {
+        type: 'Value',
+        children: []
+    }
+};
+
+const anchoredFeaturePlain: csstree.FeaturePlain = {
+    type: 'Feature',
+    kind: 'anchored',
+    name: 'fallback',
+    value: {
+        type: 'Value',
+        children: []
+    }
+};
+
+void anchoredFeatureFn;
+void queryFeaturePlain;
+void anchoredFeaturePlain;
+
 // Lexer usage
 const lexer = new csstree.Lexer({
     generic: true,

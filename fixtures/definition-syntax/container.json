@@ -11,5 +11,126 @@
             "foo",
             "--foo --bar"
         ]
+    },
+    "<anchored-feature>": {
+        "valid": [
+            "fallback",
+            "fallback: none",
+            "fallback: flip-block",
+            "fallback: flip-inline",
+            "fallback: flip-start",
+            "fallback: flip-block flip-inline",
+            "fallback: flip-start flip-block flip-inline",
+            "fallback: --bar",
+            "fallback: --bar flip-inline",
+            "fallback: flip-inline --bar",
+            "fallback: top",
+            "fallback: bottom right",
+            "fallback: bottom any",
+            "fallback: any",
+            "fallback: any any",
+            "fallback: self-block-start",
+            "fallback: self-x-start self-y-end",
+            "fallback: span-all"
+        ],
+        "invalid": [
+            "",
+            "unknown",
+            "unknown: flip-block",
+            "fallback:",
+            "fallback: invalid",
+            "fallback: none flip-block",
+            "fallback: --foo --bar",
+            "fallback: flip-block flip-block",
+            "fallback: top bottom",
+            "fallback: 10px"
+        ]
+    },
+    "<anchored-query>": {
+        "valid": [
+            "fallback",
+            "fallback: flip-block",
+            "fallback: --bar flip-inline",
+            "not (fallback: none)",
+            "(fallback)",
+            "(fallback: flip-block) or (fallback: flip-inline)",
+            "(fallback: --bar flip-inline) and (fallback: bottom any)",
+            "((fallback: bottom))"
+        ],
+        "invalid": [
+            "",
+            "not",
+            "fallback: invalid",
+            "(fallback: flip-block) and (fallback: flip-inline) or (fallback: bottom)"
+        ]
+    },
+    "<position-area-query>": {
+        "valid": [
+            "top",
+            "left top",
+            "top left",
+            "bottom any",
+            "any bottom",
+            "any",
+            "any any",
+            "block-start inline-end",
+            "self-block-start",
+            "self-x-start self-y-end",
+            "span-self-x-start span-self-y-end",
+            "start any",
+            "self-start self-end",
+            "span-all"
+        ],
+        "invalid": [
+            "",
+            "none",
+            "top bottom",
+            "left right",
+            "block-start top",
+            "any any any",
+            "10px"
+        ]
+    },
+    "container-type": {
+        "property": "container-type",
+        "valid": [
+            "normal",
+            "size",
+            "inline-size",
+            "scroll-state",
+            "anchored",
+            "size scroll-state",
+            "inline-size scroll-state",
+            "anchored inline-size",
+            "inline-size anchored",
+            "size anchored",
+            "anchored scroll-state",
+            "scroll-state anchored",
+            "inline-size scroll-state anchored",
+            "anchored scroll-state size"
+        ],
+        "invalid": [
+            "",
+            "normal size",
+            "normal anchored",
+            "normal scroll-state",
+            "size inline-size",
+            "anchored anchored",
+            "scroll-state scroll-state",
+            "foo"
+        ]
+    },
+    "container": {
+        "property": "container",
+        "valid": [
+            "overlay / anchored",
+            "overlay / anchored inline-size",
+            "overlay / size scroll-state anchored",
+            "overlay / normal"
+        ],
+        "invalid": [
+            "overlay / normal anchored",
+            "overlay / size inline-size"
+        ]
     }
 }
