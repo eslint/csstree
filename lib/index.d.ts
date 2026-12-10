@@ -1704,6 +1704,14 @@ export const generate: GenerateFunction;
  */
 export interface GeneratorContext {
     /**
+     * The node whose generator called `node()` for the node being generated,
+     * or `null` for the node passed to `generate()`. For example, a `Feature`
+     * whose parent is a `FeatureFunction`, as in `scroll-state(stuck: top)`,
+     * is generated without parentheses of its own.
+     */
+    readonly parent: CssNode | null;
+
+    /**
      * Tokenizes a string or node.
      * @param value - The value to tokenize.
      */
