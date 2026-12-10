@@ -410,3 +410,21 @@ const parse2: csstree.NodeSyntaxConfig["parse"] = function() {
         name: 'Function',
     };
 };
+
+// A plain feature's function value has plain children, e.g. `scroll-state(stuck: calc(1))`
+const plainFeatureFunctionValue = (node: csstree.FeatureFunctionPlain) => {
+    if (node.value.type === 'Feature' && node.value.value?.type === 'Function') {
+        const children: csstree.CssNodePlain[] = node.value.value.children;
+        return children;
+    }
+};
+
+// ...and so does one in a plain condition, e.g. `scroll-state((stuck: calc(1)) or (snapped: x))`
+const plainConditionFeatureValue = (node: csstree.ConditionPlain) => {
+    for (const child of node.children) {
+        if (child.type === 'Feature' && child.value?.type === 'Function') {
+            const children: csstree.CssNodePlain[] = child.value.children;
+            return children;
+        }
+    }
+};

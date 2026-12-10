@@ -666,6 +666,13 @@ export interface Feature extends CssNodeCommon {
     value: Identifier | NumberNode | Dimension | Ratio | FunctionNode | null;
 }
 
+export interface FeaturePlain extends CssNodeCommon {
+    type: "Feature";
+    name: string;
+    kind: string;
+    value: Identifier | NumberNode | Dimension | Ratio | FunctionNodePlain | null;
+}
+
 export interface FeatureFunction extends CssNodeCommon {
     type: "FeatureFunction";
     feature: string;
@@ -677,7 +684,7 @@ export interface FeatureFunctionPlain extends CssNodeCommon {
     type: "FeatureFunction";
     feature: string;
     kind: string;
-    value: AtKeyword | ConditionPlain | DeclarationPlain | Feature | Identifier | Raw | SelectorPlain | StringNode;
+    value: AtKeyword | ConditionPlain | DeclarationPlain | FeaturePlain | Identifier | Raw | SelectorPlain | StringNode;
 }
 
 export interface FeatureRange extends CssNodeCommon {
@@ -964,7 +971,7 @@ export type CssNodePlain =
     | DeclarationPlain
     | DeclarationListPlain
     | Dimension
-    | Feature
+    | FeaturePlain
     | FeatureFunctionPlain
     | FeatureRange
     | FunctionNodePlain
