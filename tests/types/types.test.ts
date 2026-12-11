@@ -428,11 +428,3 @@ const plainConditionFeatureValue = (node: csstree.ConditionPlain) => {
         }
     }
 };
-
-// A node's generator reads the node whose generator called it, e.g. a feature in `scroll-state(stuck: top)`
-const generateFeature: csstree.NodeSyntaxConfig<csstree.Feature>["generate"] = function(node) {
-    const parent: csstree.CssNode | null = this.parent;
-    const bare = parent !== null && parent.type === 'FeatureFunction';
-
-    this.token(csstree.tokenTypes.Ident, bare ? node.name : `(${node.name})`);
-};
