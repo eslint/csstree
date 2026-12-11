@@ -670,7 +670,7 @@ export interface FeaturePlain extends CssNodeCommon {
     type: "Feature";
     name: string;
     kind: string;
-    value: Identifier | NumberNode | Dimension | Ratio | FunctionNodePlain | ValuePlain | null;
+    value: Identifier | NumberNode | Dimension | RatioPlain | FunctionNodePlain | ValuePlain | null;
 }
 
 export interface FeatureFunction extends CssNodeCommon {
@@ -695,6 +695,16 @@ export interface FeatureRange extends CssNodeCommon {
     middle: Identifier | NumberNode | Dimension | Ratio | FunctionNode;
     rightComparison: string | null;
     right: Identifier | NumberNode | Dimension | Ratio | FunctionNode | null;
+}
+
+export interface FeatureRangePlain extends CssNodeCommon {
+    type: "FeatureRange";
+    kind: string;
+    left: Identifier | NumberNode | Dimension | RatioPlain | FunctionNodePlain;
+    leftComparison: string;
+    middle: Identifier | NumberNode | Dimension | RatioPlain | FunctionNodePlain;
+    rightComparison: string | null;
+    right: Identifier | NumberNode | Dimension | RatioPlain | FunctionNodePlain | null;
 }
 
 export interface FunctionNode extends CssParentNodeCommon {
@@ -818,8 +828,14 @@ export interface PseudoElementSelectorPlain extends CssOptionalParentNodeCommonP
 
 export interface Ratio extends CssNodeCommon {
     type: "Ratio";
-    left: string;
-    right: string;
+    left: NumberNode | FunctionNode;
+    right: NumberNode | FunctionNode | null;
+}
+
+export interface RatioPlain extends CssNodeCommon {
+    type: "Ratio";
+    left: NumberNode | FunctionNodePlain;
+    right: NumberNode | FunctionNodePlain | null;
 }
 
 export interface Raw extends CssNodeCommon {
@@ -973,7 +989,7 @@ export type CssNodePlain =
     | Dimension
     | FeaturePlain
     | FeatureFunctionPlain
-    | FeatureRange
+    | FeatureRangePlain
     | FunctionNodePlain
     | Hash
     | IdSelector
@@ -991,7 +1007,7 @@ export type CssNodePlain =
     | Percentage
     | PseudoClassSelectorPlain
     | PseudoElementSelectorPlain
-    | Ratio
+    | RatioPlain
     | Raw
     | RulePlain
     | SelectorPlain
