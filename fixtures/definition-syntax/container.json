@@ -1,4 +1,28 @@
 {
+    "container-type": {
+        "property": "container-type",
+        "valid": [
+            "normal",
+            "size",
+            "inline-size",
+            "scroll-state",
+            "size scroll-state",
+            "scroll-state inline-size"
+        ],
+        "invalid": [
+            "",
+            "normal scroll-state",
+            "size inline-size",
+            "scroll-state scroll-state"
+        ]
+    },
+    "container": {
+        "property": "container",
+        "valid": [
+            "card / scroll-state",
+            "card / inline-size scroll-state"
+        ]
+    },
     "<style-feature>": {
         "valid": [
             "--foo",
@@ -10,6 +34,37 @@
             "--",
             "foo",
             "--foo --bar"
+        ]
+    },
+    "<scroll-state-feature>": {
+        "valid": [
+            "stuck: top",
+            "snapped: x",
+            "scrollable: block-start",
+            "scrolled: none",
+            "stuck"
+        ],
+        "invalid": [
+            "",
+            "stuck:",
+            "stuck: top bottom",
+            "(stuck: top)"
+        ]
+    },
+    "<scroll-state-query>": {
+        "valid": [
+            "stuck: top",
+            "(stuck: top)",
+            "not (stuck: top)",
+            "(stuck: top) and (snapped: x)",
+            "(scrollable: top) or (scrollable: bottom)",
+            "((stuck: top) or (stuck: left)) and (snapped: x)"
+        ],
+        "invalid": [
+            "",
+            "not stuck: top",
+            "stuck: top and snapped: x",
+            "(stuck: top) and (snapped: x) or (scrollable: y)"
         ]
     }
 }
