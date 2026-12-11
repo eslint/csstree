@@ -428,3 +428,41 @@ const plainConditionFeatureValue = (node: csstree.ConditionPlain) => {
         }
     }
 };
+
+// Ratio terms are nodes, not strings
+csstree.walk(csstree.parse('@media (aspect-ratio: 16 / calc(18 / 2)) {}'), {
+    visit: 'Ratio',
+    enter: (node) => {
+        if (node.type === 'Ratio') {
+            node.left satisfies csstree.NumberNode | csstree.FunctionNode;
+            node.right satisfies csstree.NumberNode | csstree.FunctionNode | null;
+
+            if (node.right !== null && node.right.type === 'Function') {
+                node.right.children.forEach(child => child.type);
+            }
+        }
+    }
+});
+
+// Plain Ratio and FeatureRange nodes hold plain function children
+const ratioPlain: csstree.RatioPlain = {
+    type: 'Ratio',
+    left: { type: 'Number', value: '16' },
+    right: { type: 'Function', name: 'calc', children: [{ type: 'Number', value: '9' }] }
+};
+
+const featureRangePlain: csstree.FeatureRangePlain = {
+    type: 'FeatureRange',
+    kind: 'media',
+    left: { type: 'Identifier', name: 'aspect-ratio' },
+    leftComparison: '>',
+    middle: ratioPlain,
+    rightComparison: null,
+    right: null
+};
+
+featureRangePlain satisfies csstree.CssNodePlain;
+
+if (ratioPlain.right !== null && ratioPlain.right.type === 'Function') {
+    ratioPlain.right.children satisfies csstree.CssNodePlain[];
+}
