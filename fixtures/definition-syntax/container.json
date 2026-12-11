@@ -87,7 +87,9 @@
             "fallback: span-left top",
             "fallback: any top",
             "fallback: center any",
-            "fallback: block-start any"
+            "fallback: block-start any",
+            "fallback: self-x-start any",
+            "fallback: span-self-x-end span-self-y-start"
         ],
         "invalid": [
             "",
@@ -109,11 +111,15 @@
             "left any",
             "any span-y-start",
             "start any",
-            "self-start any"
+            "self-start any",
+            "self-x-start any",
+            "any self-y-end",
+            "span-self-x-start span-self-y-end"
         ],
         "invalid": [
             "",
             "any any any",
+            "x-self-start any",
             "left right",
             "block-start x-start"
         ]
