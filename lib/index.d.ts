@@ -663,14 +663,14 @@ export interface Feature extends CssNodeCommon {
     type: "Feature";
     name: string;
     kind: string;
-    value: Identifier | NumberNode | Dimension | Ratio | FunctionNode | null;
+    value: Identifier | NumberNode | Dimension | Ratio | FunctionNode | Value | null;
 }
 
 export interface FeaturePlain extends CssNodeCommon {
     type: "Feature";
     name: string;
     kind: string;
-    value: Identifier | NumberNode | Dimension | Ratio | FunctionNodePlain | null;
+    value: Identifier | NumberNode | Dimension | Ratio | FunctionNodePlain | ValuePlain | null;
 }
 
 export interface FeatureFunction extends CssNodeCommon {

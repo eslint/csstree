@@ -428,3 +428,17 @@ const plainConditionFeatureValue = (node: csstree.ConditionPlain) => {
         }
     }
 };
+
+// An anchored feature's value can be a sequence, e.g. `anchored(fallback: --foo flip-inline)`
+const anchoredFeatureValue = (node: csstree.Feature) => {
+    if (node.value?.type === 'Value') {
+        node.value.children.forEach(child => child.type);
+    }
+};
+
+const plainAnchoredFeatureValue = (node: csstree.FeatureFunctionPlain) => {
+    if (node.value.type === 'Feature' && node.value.value?.type === 'Value') {
+        const children: csstree.CssNodePlain[] = node.value.value.children;
+        return children;
+    }
+};
