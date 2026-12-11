@@ -351,7 +351,7 @@ type Feature = {
     type: "Feature";
     kind: string;
     name: string;
-    value: Identifier | Number | Dimension | Ratio | Function | null;
+    value: Identifier | Number | Dimension | Ratio | Function | Value | null;
 }
 ```
 

@@ -7,20 +7,27 @@
             "inline-size",
             "scroll-state",
             "size scroll-state",
-            "scroll-state inline-size"
+            "scroll-state inline-size",
+            "anchored",
+            "anchored inline-size",
+            "size scroll-state anchored"
         ],
         "invalid": [
             "",
             "normal scroll-state",
             "size inline-size",
-            "scroll-state scroll-state"
+            "scroll-state scroll-state",
+            "normal anchored",
+            "anchored anchored"
         ]
     },
     "container": {
         "property": "container",
         "valid": [
             "card / scroll-state",
-            "card / inline-size scroll-state"
+            "card / inline-size scroll-state",
+            "card / anchored",
+            "card / anchored inline-size"
         ]
     },
     "<style-feature>": {
@@ -65,6 +72,72 @@
             "not stuck: top",
             "stuck: top and snapped: x",
             "(stuck: top) and (snapped: x) or (scrollable: y)"
+        ]
+    },
+    "<anchored-feature>": {
+        "valid": [
+            "fallback",
+            "fallback: none",
+            "fallback: --foo",
+            "fallback: flip-block",
+            "fallback: flip-block flip-inline",
+            "fallback: --foo flip-inline",
+            "fallback: flip-inline --foo",
+            "fallback: top",
+            "fallback: span-left top",
+            "fallback: any top",
+            "fallback: center any",
+            "fallback: block-start any",
+            "fallback: self-x-start any",
+            "fallback: span-self-x-end span-self-y-start"
+        ],
+        "invalid": [
+            "",
+            "fallback:",
+            "fallback: 10px",
+            "fallback: none none",
+            "fallback: none --foo",
+            "fallback: flip-block flip-block",
+            "fallback: --foo --bar",
+            "fallback: --foo top",
+            "stuck: top",
+            "(fallback)"
+        ]
+    },
+    "<position-area-query>": {
+        "valid": [
+            "any",
+            "any any",
+            "left any",
+            "any span-y-start",
+            "start any",
+            "self-start any",
+            "self-x-start any",
+            "any self-y-end",
+            "span-self-x-start span-self-y-end"
+        ],
+        "invalid": [
+            "",
+            "any any any",
+            "x-self-start any",
+            "left right",
+            "block-start x-start"
+        ]
+    },
+    "<anchored-query>": {
+        "valid": [
+            "fallback: flip-block",
+            "(fallback)",
+            "not (fallback: none)",
+            "(fallback: --foo flip-inline) and (fallback: top)",
+            "(fallback: flip-block) or (fallback: --foo)",
+            "((fallback: none) or (fallback: any top)) and (fallback)"
+        ],
+        "invalid": [
+            "",
+            "not fallback: none",
+            "fallback: none and fallback: top",
+            "(fallback: none) and (fallback: top) or (fallback)"
         ]
     }
 }
