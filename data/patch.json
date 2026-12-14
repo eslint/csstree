@@ -226,6 +226,10 @@
             "comment": "added old IE property https://msdn.microsoft.com/en-us/library/ms530723(v=vs.85).aspx",
             "syntax": "<url>+"
         },
+        "container-type": {
+            "comment": "anchored is missed in mdn-data, https://drafts.csswg.org/css-anchor-position-2/#container-type-anchored",
+            "syntax": "normal | [ [ size | inline-size ] || scroll-state || anchored ]"
+        },
         "cue": {
             "comment": "https://www.w3.org/TR/css3-speech/#property-index",
             "syntax": "<'cue-before'> <'cue-after'>?"
@@ -925,6 +929,26 @@
         "scroll-state-feature": {
             "comment": "same as a media feature, https://drafts.csswg.org/css-conditional-5/#typedef-scroll-state-feature",
             "syntax": "<mf-plain> | <mf-boolean> | <mf-range>"
+        },
+        "query-in-parens": {
+            "comment": "anchored() is missed in mdn-data, https://drafts.csswg.org/css-anchor-position-2/#container-rule-anchored",
+            "syntax": "( <container-query> ) | ( <size-feature> ) | style( <style-query> ) | scroll-state( <scroll-state-query> ) | anchored( <anchored-query> ) | <general-enclosed>"
+        },
+        "anchored-query": {
+            "comment": "missed, https://drafts.csswg.org/css-anchor-position-2/#container-rule-anchored",
+            "syntax": "not <anchored-in-parens> | <anchored-in-parens> [ [ and <anchored-in-parens> ]* | [ or <anchored-in-parens> ]* ] | <anchored-feature>"
+        },
+        "anchored-in-parens": {
+            "comment": "missed, https://drafts.csswg.org/css-anchor-position-2/#container-rule-anchored",
+            "syntax": "( <anchored-query> ) | ( <anchored-feature> ) | <general-enclosed>"
+        },
+        "anchored-feature": {
+            "comment": "not defined by the spec, which only describes the fallback feature, https://drafts.csswg.org/css-anchor-position-2/#fallback",
+            "syntax": "fallback [ : [ none | [ <dashed-ident> || <try-tactic> ] | <position-area-query> ] ]?"
+        },
+        "position-area-query": {
+            "comment": "<position-area> with any added to every group and the spec's self-x-*/self-y-* keyword names, https://drafts.csswg.org/css-anchor-position-2/#typedef-position-area-query",
+            "syntax": "[ [ left | center | right | span-left | span-right | x-start | x-end | span-x-start | span-x-end | self-x-start | self-x-end | span-self-x-start | span-self-x-end | span-all | any ] || [ top | center | bottom | span-top | span-bottom | y-start | y-end | span-y-start | span-y-end | self-y-start | self-y-end | span-self-y-start | span-self-y-end | span-all | any ] | [ block-start | center | block-end | span-block-start | span-block-end | span-all | any ] || [ inline-start | center | inline-end | span-inline-start | span-inline-end | span-all | any ] | [ self-block-start | center | self-block-end | span-self-block-start | span-self-block-end | span-all | any ] || [ self-inline-start | center | self-inline-end | span-self-inline-start | span-self-inline-end | span-all | any ] | [ start | center | end | span-start | span-end | span-all | any ]{1,2} | [ self-start | center | self-end | span-self-start | span-self-end | span-all | any ]{1,2} ]"
         },
         "style-query": {
             "comment": "missed, https://drafts.csswg.org/css-contain-3/#container-rule",

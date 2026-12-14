@@ -41,7 +41,10 @@
                 "card (width > 30em) and style(--foo)",
                 "scroll-state(stuck: top)",
                 "scroll-state((stuck: top) and (snapped: x))",
-                "card scroll-state(scrollable: top) and style(--foo)"
+                "card scroll-state(scrollable: top) and style(--foo)",
+                "anchored(fallback: flip-block)",
+                "anchored((fallback: --foo flip-inline) or (fallback: none))",
+                "card anchored(fallback) and (width > 30em)"
             ]
         }
     },
