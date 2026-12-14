@@ -466,3 +466,12 @@ featureRangePlain satisfies csstree.CssNodePlain;
 if (ratioPlain.right !== null && ratioPlain.right.type === 'Function') {
     ratioPlain.right.children satisfies csstree.CssNodePlain[];
 }
+
+// node generators receive options passed via this.node()
+const featureFunctionGenerate: csstree.NodeSyntaxConfig<csstree.FeatureFunction>["generate"] = function(node) {
+    this.node(node.value, { bare: node.value.type === 'Feature' });
+};
+const featureGenerate: csstree.NodeSyntaxConfig<csstree.Feature>["generate"] = function(node, options) {
+    const bare: boolean | undefined = options?.bare;
+    this.token(csstree.tokenTypes.Ident, node.name);
+};
