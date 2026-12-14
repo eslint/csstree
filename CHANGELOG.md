@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.6](https://github.com/eslint/csstree/compare/css-tree-v4.1.5...css-tree-v4.1.6) (2026-12-14)
+
+
+### Bug Fixes
+
+* support `anchored()` container queries ([#197](https://github.com/eslint/csstree/issues/197)) ([8dda02a](https://github.com/eslint/csstree/commit/8dda02aa0ad074f3dd96567dc0643a66233aee4e))
+* type `Ratio` terms as nodes ([#196](https://github.com/eslint/csstree/issues/196)) ([e2ca032](https://github.com/eslint/csstree/commit/e2ca032bc0328a7ff807d8a7fd90d33785ed164e))
+
 ## [4.1.5](https://github.com/eslint/csstree/compare/css-tree-v4.1.4...css-tree-v4.1.5) (2026-11-30)
 
 
