@@ -176,11 +176,12 @@ The `loc` property lets you know from which source file the node comes from (if 
 
 ### children
 
-Type: `List` or `null`
+Type: `List`, `Array` or `null`
 
 Only certain types of nodes can contain this property, such as [`StyleSheet`](#stylesheet) or [`Block`](#block). However, this is the only property that can store a list of nested nodes.
 
-Most node types always store an instance of the `List` in this property, even if there is no nested nodes (the list is empty). Only some node types, such as `PseudoClassSelector` and `PseudoElementSelector`, can store a `null` instead of a list. This is due to the fact that in the absence of a list such node types is represent a pseudo-selector, and in the presence of a list, a functional pseudo-selector. See definition of each node type for details.
+This property is a `List` if the `list` option is set to `true` (default) or an `Array` if the `list` is set to `false` or the AST was passed to [`toPlainObject`](./utils.md#toplainobjectast).
+Most node types always store an instance of the `List` or `Array` in this property, even if there is no nested nodes (the list is empty). Only some node types, such as `PseudoClassSelector` and `PseudoElementSelector`, can store a `null` instead of a list. This is due to the fact that in the absence of a list such node types is represent a pseudo-selector, and in the presence of a list, a functional pseudo-selector. See definition of each node type for details.
 
 ## Node types
 
