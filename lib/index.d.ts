@@ -1670,6 +1670,14 @@ export interface GenerateHandlers {
 }
 
 /**
+ * Options passed to a node generator by its parent.
+ */
+export interface GenerateNodeOptions {
+    /** Generate a Feature without parentheses supplied by its parent function. */
+    bare?: boolean;
+}
+
+/**
  * Specifies the mode to use during CSS generation.
  * - `"safe"`: Ensures compatibility and avoids unsafe constructs.
  * - `"spec"`: Adheres strictly to the CSS specification.
@@ -1728,8 +1736,9 @@ export interface GeneratorContext {
     /**
      * Processes a child node.
      * @param node - The child node to process.
+     * @param options - Options passed to the child node's generator.
      */
-    node(node: CssNode): void;
+    node(node: CssNode, options?: GenerateNodeOptions): void;
 
     /**
      * Processes all children of a node.
@@ -2782,7 +2791,7 @@ interface NodeSyntaxConfig<T extends CssNodeCommon = CssNodeCommon> {
     name: string;
     structure: StructureDefinition;
     parse(this: ParserContext, ...args:Array<unknown>): T;
-    generate(this: GeneratorContext, node: T): void;
+    generate(this: GeneratorContext, node: T, options?: GenerateNodeOptions): void;
     walkContext?: string;
 }
 

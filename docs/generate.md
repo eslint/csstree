@@ -50,6 +50,11 @@ Default: none
 
 A function that returns handlers used by a generator. TBD
 
+Node generators invoked through `this.node(node, options)` receive `options` as
+their second argument. For a `Feature` whose parentheses are supplied by a
+feature function, `options.bare` is `true`. A custom `Feature` generator should
+respect this option to preserve the AST shape when the output is parsed again.
+
 ### mode
 
 Type: `"spec"` or `"safe"`
