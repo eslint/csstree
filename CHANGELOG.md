@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.1.6](https://github.com/eslint/csstree/compare/css-tree-v4.1.5...css-tree-v4.1.6) (2027-01-01)
+
+
+### Bug Fixes
+
+* parse `:state()` argument as an identifier ([#203](https://github.com/eslint/csstree/issues/203)) ([2734eff](https://github.com/eslint/csstree/commit/2734eff0902be1174390dd16b0797c1be8d5ac2e))
+* parse `scroll-state()` container queries ([#194](https://github.com/eslint/csstree/issues/194)) ([73af720](https://github.com/eslint/csstree/commit/73af720d91100b54ed74680c15fa22ad2d498b96))
+* support `anchored()` container queries ([#197](https://github.com/eslint/csstree/issues/197)) ([8dda02a](https://github.com/eslint/csstree/commit/8dda02aa0ad074f3dd96567dc0643a66233aee4e))
+* type `Ratio` terms as nodes ([#196](https://github.com/eslint/csstree/issues/196)) ([e2ca032](https://github.com/eslint/csstree/commit/e2ca032bc0328a7ff807d8a7fd90d33785ed164e))
+* update mdn-data ([#201](https://github.com/eslint/csstree/issues/201)) ([e95efc1](https://github.com/eslint/csstree/commit/e95efc1aac94c30c4b8089bb9cdc9592d0e86133))
+
 ## [4.1.5](https://github.com/eslint/csstree/compare/css-tree-v4.1.4...css-tree-v4.1.5) (2026-11-30)
 
 
