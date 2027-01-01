@@ -1525,6 +1525,12 @@ export interface ParseOptions {
     positions?: boolean | undefined;
 
     /**
+     * Whether to create lists (true) or arrays (false) for a node's `children` property.
+     * @default true
+     */
+    list?: boolean | undefined;
+
+    /**
      * A callback function invoked for each comment encountered during parsing.
      */
     onComment?: OnParseCommentCallback;
